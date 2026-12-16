@@ -1,0 +1,56 @@
+=== 1. Docker Image Info ===
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+foodgo-custom-vm:latest   6b85a0956587        112MB         29.8MB   U    
+
+=== 2. Container Status ===
+CONTAINER ID   IMAGE              COMMAND            CREATED              STATUS              PORTS     NAMES
+16696508d5d2   foodgo-custom-vm   "./provision.sh"   About a minute ago   Up About a minute             foodgo-vm-test
+
+=== 3. Container Logs (Provisioning + Live Tail) ===
+2026-12-16 10:41:00 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-16 10:41:00 - Data sampel perusahaan dibuat di /data/penting
+2026-12-16 10:41:00 - Script backup dibuat di /opt/provision/run_backup.sh
+2026-12-16 10:41:00 - Backup awal selesai dijalankan
+2026-12-16 10:41:00 - Cron job terdaftar di /etc/cron.d/auto-backup (jadwal: setiap 1 menit)
+ * Starting periodic command scheduler cron
+   ...done.
+2026-12-16 10:41:00 - Service cron aktif
+2026-12-16 10:41:00 - Provisioning selesai - VM siap dan otomasi backup berjalan
+==> /opt/provision/provision.log <==
+2026-12-16 10:41:00 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-16 10:41:00 - Data sampel perusahaan dibuat di /data/penting
+2026-12-16 10:41:00 - Script backup dibuat di /opt/provision/run_backup.sh
+2026-12-16 10:41:00 - Backup awal selesai dijalankan
+2026-12-16 10:41:00 - Cron job terdaftar di /etc/cron.d/auto-backup (jadwal: setiap 1 menit)
+2026-12-16 10:41:00 - Service cron aktif
+2026-12-16 10:41:00 - Provisioning selesai - VM siap dan otomasi backup berjalan
+
+==> /opt/provision/backup.log <==
+2026-12-16 10:41:00 - [BACKUP OK] 3 file disalin ke /data/backup/backup-20261216-104100
+2026-12-16 10:42:01 - [BACKUP OK] 3 file disalin ke /data/backup/backup-20261216-104201
+
+=== 4. Daftar Backup di /data/backup ===
+total 0
+drwxr-xr-x 1 root root  88 Dec 16 10:42 .
+drwxr-xr-x 1 root root  26 Dec 16 10:41 ..
+drwxr-xr-x 1 root root 126 Dec 16 10:41 backup-20261216-104100
+drwxr-xr-x 1 root root 126 Dec 16 10:41 backup-20261216-104201
+
+=== 5. Isi /opt/provision/backup.log ===
+2026-12-16 10:41:00 - [BACKUP OK] 3 file disalin ke /data/backup/backup-20261216-104100
+2026-12-16 10:42:01 - [BACKUP OK] 3 file disalin ke /data/backup/backup-20261216-104201
+
+=== 6. Konfigurasi Cron (/etc/cron.d/auto-backup) & Status ===
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+* * * * * root /opt/provision/run_backup.sh
+ * cron is running
+
+=== 7. Verifikasi Isi Salah Satu Folder Backup ===
+Latest backup: /data/backup/backup-20261216-104201
+total 12
+drwxr-xr-x 1 root root 126 Dec 16 10:41 .
+drwxr-xr-x 1 root root  88 Dec 16 10:42 ..
+-rw-r--r-- 1 root root  35 Dec 16 10:41 db-snapshot.txt
+-rw-r--r-- 1 root root  65 Dec 16 10:41 konfigurasi-internal.conf
+-rw-r--r-- 1 root root  83 Dec 16 10:41 laporan-operasional.csv
