@@ -1,12 +1,18 @@
 # Jurnal Proses — Tugas 6
 
 ## Implementasi find_successor
-- Kesalahan pertama yang ditemui (mis. lupa wrap-around di ring): ...
-- Cara memperbaikinya: ...
+
+- Kesalahan pertama yang ditemui (mis. lupa wrap-around di ring): penulisan sintax *wrap-around*, yaitu `sorted(self.nodes.keys[0]())`, sehingga program mengalami error ketika nilai hash key lebih besar daripada nilai hash seluruh node dalam ring.
+- Cara memperbaikinya: menggantinya menjadi `return min(self.nodes)` agar pencarian kembali ke node dengan nilai hash terkecil.
 
 ## Skenario join/leave
-- Hasil sebelum & sesudah node baru bergabung: ...
-- Hasil sebelum & sesudah node keluar: ...
+
+- Hasil sebelum & sesudah node baru bergabung:
+
+  ![1797426321708](<bukti\output sebelum dan sesudah node baru bergabung.png>)
+- Hasil sebelum & sesudah node keluar:
+
+  ![1797426341143](<bukti\hasil setelah node keluar.png>)
 
 ## Log Penggunaan AI (Level 2)
 

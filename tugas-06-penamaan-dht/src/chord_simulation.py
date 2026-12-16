@@ -7,7 +7,7 @@ Lengkapi TODO untuk lookup(), join(), dan leave().
 
 import hashlib
 
-M_BITS = 8               # ruang identifier 0..255 (disederhanakan dari Chord asli yang pakai 160-bit)
+M_BITS = 8            # ruang identifier 0..255 (disederhanakan dari Chord asli yang pakai 160-bit)
 RING_SIZE = 2 ** M_BITS
 
 
@@ -30,9 +30,9 @@ class ChordRing:
         node_id = hash_id(node_name)
 
         # TODO 1: tambahkan node_id -> node_ip ke self.nodes.
-        self.nodes[node_id] = node_ip
-        # TODO 2: cari successor LAMA dari node_id ini (successor sebelum node
         sucessor_lama = self.find_successor(node_id)
+        # TODO 2: cari successor LAMA dari node_id ini (successor sebelum node
+        self.nodes[node_id] = node_ip
         # baru bergabung, gunakan find_successor() dengan node_id INI dikecualikan
         # dulu dari self.nodes saat mencari).
 
@@ -41,12 +41,14 @@ class ChordRing:
         # dipegang oleh successor lama) ke bawah tanggung jawab node baru.
         # (Untuk simulasi sederhana, cukup print log siapa mengambil alih apa -
         # tidak perlu benar-benar memindahkan struktur data kompleks.)
+        print(f"[TODO] Node '{node_name}' (id={node_id}) bergabung, alamat {node_ip}")
+        print("Ring:", " -> ".join(map(str, sorted(self.nodes.keys()))))
+
         if sucessor_lama is None:
             return None
         for key_hash, (kurir_id, _) in self.data.items():
             if self.find_successor(key_hash) == node_id:
                 print(f"[TODO] Node '{node_name}' (id={node_id}) bergabung, alamat {node_ip}")
-        print(f"[TODO] Node '{node_name}' (id={node_id}) bergabung, alamat {node_ip}")
 
     def leave(self, node_name: str):
         """Keluarkan sebuah node dari ring. Data yang dipegangnya harus
@@ -58,13 +60,14 @@ class ChordRing:
                 data_yang_dipegang.append(key_hash)
 
         # TODO 4: hapus node_id dari self.nodes.
-        self.nodes[node_id] = 0
+        del self.nodes[node_id]
         # TODO 5: cari successor BARU untuk tiap key yang tadinya dipegang
         for node_id in data_yang_dipegang:
             successor_baru = self.find_successor(node_id)
         # node ini, pindahkan ke successor tersebut.
             kurir_id, ip_kurir = self.data[node_id]
         print(f"[TODO] Node '{node_name}' (id={node_id}) keluar dari ring")
+        print("Ring:", " -> ".join(map(str, sorted(self.nodes.keys()))))
 
     def find_successor(self, key_hash: int) -> int:
         """Cari node_id dengan nilai hash TERKECIL yang >= key_hash
@@ -72,10 +75,12 @@ class ChordRing:
         ke node dengan hash terkecil di ring (karena ring melingkar)."""
         # TODO 6: implementasikan logika successor di atas menggunakan
         # self.nodes.keys(). Kembalikan node_id (bukan IP).
+        if not self.nodes:
+            return None
         for node_id in sorted(self.nodes.keys()):
             if node_id >= key_hash:
                 return node_id
-        return sorted(self.nodes.keys[0]())
+        return min(self.nodes)
 
     def register_kurir(self, kurir_id: str, ip_kurir: str):
         """Simpan mapping ID Kurir -> IP di node yang bertanggung jawab."""
@@ -86,6 +91,7 @@ class ChordRing:
         if node_penanggung_jawab is None:
             return None
         self.data[key_hash] = (kurir_id, ip_kurir)
+        print(f"[REGISTER] {kurir_id} (hash={key_hash}) -> Node {node_penanggung_jawab}")
         return node_penanggung_jawab
 
     def lookup(self, kurir_id: str) -> str | None:
@@ -96,7 +102,7 @@ class ChordRing:
         node_penanggung_jawab = self.find_successor(key_hash)
         if node_penanggung_jawab is None :
             return None
-        data_kurir = self.data[key_hash]
+        data_kurir = self.data.get(key_hash)
         if data_kurir is None:
             return None
         return data_kurir[1]
