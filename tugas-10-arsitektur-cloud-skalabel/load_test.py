@@ -11,7 +11,7 @@ import threading
 import time
 from collections import Counter
 
-TARGET_URL = "http://localhost:8080/"
+TARGET_URL = "http://localhost:8081/"
 TOTAL_REQUESTS = 300
 CONCURRENCY = 30
 
@@ -20,17 +20,13 @@ lock = threading.Lock()
 
 
 def kirim_request():
-    # TODO 1: lakukan GET request ke TARGET_URL, baca body response
-    # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
-    # (Counter) dengan lock supaya thread-safe.
     try:
         with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
             body = resp.read().decode()
-            # TODO 2: ekstrak instance_id dari `body` sesuai format response
-            # yang kalian buat di app.py, lalu:
-            # with lock:
-            #     hasil[instance_id] += 1
-            pass
+
+            instance_id = body.split(":")[1].strip()
+            with lock:
+                 hasil[instance_id] += 1
     except Exception as e:
         with lock:
             hasil["ERROR"] += 1
@@ -45,8 +41,11 @@ def main():
         t = threading.Thread(target=kirim_request)
         threads.append(t)
         t.start()
-        # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
-        # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
+
+        if len(threads) >= CONCURRENCY:
+            for t in threads:
+                t.join()
+            threads.clear()
 
     for t in threads:
         t.join()
