@@ -22,6 +22,90 @@ Server FoodGo boros sumber daya karena setiap permintaan pesanan masuk diproses 
 - `requirements.txt` — kosong/minimal (program ini sengaja hanya pakai standard library Python, tidak perlu dependency eksternal).
 - `Dockerfile` — kerangka dengan beberapa baris `# TODO`, lengkapi agar image bisa di-build dan dijalankan.
 
+## Jawaban Tugas Kelompok
+
+### 1. Implementasi Simulasi Pesanan Menggunakan Multithreading
+
+Simulasi pemrosesan pesanan FoodGo menggunakan bahasa pemrograman Python dengan modul `threading`. Program memproses 100 pesanan menggunakan 10 thread pekerja secara konkuren.
+
+Setiap thread bertanggung jawab memproses 10 pesanan melalui fungsi `worker()` dan `process_order()`. Setelah seluruh thread selesai dijalankan, program menampilkan jumlah pesanan yang berhasil dicatat melalui variabel `processed_count`.
+
+Penggunaan multithreading bertujuan untuk mengurangi penggunaan sumber daya karena setiap thread berbagi ruang memori dalam satu proses.
+
+**Source Code:** [order_simulator.py](src/order_simulator.py)
+
+### 2. Simulasi Race Condition dan Perbaikan Menggunakan Lock
+
+#### A. Percobaan Tanpa Lock
+
+Pada percobaan tanpa Lock, beberapa thread mengakses dan memperbarui variabel `processed_count` secara bersamaan. Kondisi ini menyebabkan terjadinya race condition karena beberapa thread membaca nilai yang sama dan saling menimpa hasil pembaruan.
+
+| Percobaan | Jumlah Pesanan | Hasil processed_count |
+|---|---|---|
+| 1 | 100 | 40 |
+| 2 | 100 | 39 |
+| 3 | 100 | 37 |
+
+**Bukti pengujian tanpa Lock:**
+
+![Tanpa Lock](bukti/dockerBuild_tanpaLock.png)
+
+#### B. Percobaan Dengan Lock
+
+Penggunaan `threading.Lock()` bertujuan untuk memastikan hanya satu thread yang dapat membaca dan memperbarui variabel `processed_count` dalam satu waktu pada bagian critical section.
+
+Berdasarkan bukti pengujian dengan Lock, jumlah pesanan yang tercatat sesuai dengan jumlah pesanan yang diharapkan, yaitu 100 pesanan.
+
+**Bukti pengujian dengan Lock:**
+
+![Dengan Lock](bukti/dockerBuild_denganLock.png)
+
+#### C. Perbandingan Hasil Pengujian
+
+| Aspek | Tanpa Lock | Dengan Lock |
+|---|---|---|
+| Sinkronisasi | Tidak ada | Menggunakan threading.Lock() |
+| Race Condition | Terjadi | Dapat dicegah |
+| Hasil Penghitungan | 40, 39, dan 37 | 100 |
+| Konsistensi Data | Tidak konsisten | Sesuai hasil yang diharapkan |
+
+Dokumentasi percobaan dapat dilihat pada [JURNAL.md](JURNAL.md).
+
+### 3. Implementasi Docker Container
+
+Program simulasi pesanan dikemas menggunakan Docker agar dapat dijalankan pada lingkungan yang konsisten dan mengurangi permasalahan akibat perbedaan konfigurasi perangkat.
+
+Konfigurasi Dockerfile yang digunakan meliputi:
+
+- Menggunakan base image `python:3-slim`.
+- Menentukan direktori kerja `/app`.
+- Menyalin file `requirements.txt`.
+- Menginstal dependensi yang diperlukan.
+- Menyalin folder `src` ke dalam container.
+- Menjalankan program `order_simulator.py` secara otomatis ketika container dijalankan.
+
+**File konfigurasi:** [Dockerfile](Dockerfile)
+
+### 4. Pengujian Program dalam Docker Container
+
+Proses pembuatan Docker image dilakukan menggunakan perintah berikut:
+
+    docker build -t order-simulator .
+
+Setelah Docker image berhasil dibuat, container dijalankan menggunakan perintah:
+
+    docker run --rm order-simulator
+
+Berdasarkan bukti pengujian versi dengan Lock, program menghasilkan output berikut:
+
+    Total pesanan diproses: 100 (seharusnya 100)
+
+Hasil tersebut menunjukkan bahwa program versi dengan Lock dapat dijalankan dalam Docker container dan menghasilkan jumlah pesanan sesuai dengan yang diharapkan.
+
+**Bukti eksekusi Docker Container:**
+
+![Hasil Docker Container](bukti/dockerBuild_denganLock.png)
+
 ## Cara Menjalankan (Setelah Skeleton Dilengkapi)
 
 Tanpa Docker (langsung di laptop, untuk debugging cepat):
