@@ -1,12 +1,11 @@
 # Tugas 2 (Pekan 2) — Perancangan Arsitektur untuk FoodGo
 
-**Materi terkait:** Architectural style (Layered, SOA, Peer-to-Peer, Publish-Subscribe).
-| Nama | NIM |
-|---|---|
-| I Made Sudiarte | 103072400044 |
-| John Tjandra Utomo | 103072400023 |
-| Ivan Radithya Tanaya Ardianto | 103072430005 | 
-| Lilo Wahyu Rachmadani | 103072400126 |
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| I Made Sudiarte | 103072400044 | Analisis tertulis mengenai kelebihan, kekurangan, dan trade-off arsitektur SOA dan Publish-Subscribe |
+| John Tjandra Utomo | 103072400023 | Pemilihan gaya arsitektur SOA dan Publish-Subscribe beserta alasan pemilihannya |
+| Ivan Radithya Tanaya Ardianto | 103072430005 | Pembuatan diagram alur End-to-End serta analisis komunikasi sinkron dan asinkron |
+| Lilo Wahyu Rachmadani | 103072400126 | Pembuatan diagram arsitektur FoodGo dan interaksi antarkomponen menggunakan Mermaid |
 
 ## Studi Kasus
 
