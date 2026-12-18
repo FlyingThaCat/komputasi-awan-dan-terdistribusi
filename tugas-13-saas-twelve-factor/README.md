@@ -20,6 +20,7 @@ Di folder `app/` disediakan **aplikasi contoh yang sengaja melanggar beberapa pr
 ## Petunjuk yang Harus Dicari di `bad_app.py`
 
 Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kategori masalah yang perlu diwaspadai:
+
 - Kredensial atau URL database yang ditulis langsung di kode.
 - Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
 - Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
@@ -40,12 +41,12 @@ tugas-13-saas-twelve-factor/
 
 ## Rubrik Penilaian (Tugas 13)
 
-| Komponen | Bobot | Kriteria |
-|---|---|---|
-| Kelengkapan temuan audit | 30% | Semua pelanggaran utama di 3 faktor (Codebase, Dependencies, Config) ditemukan |
-| Kualitas perbaikan (`fixed_app.py`) | 35% | Config lewat env var, dependency terkunci versi, tidak ada path hardcoded |
-| Kejelasan laporan audit | 20% | Pemetaan pelanggaran → perbaikan jelas dan spesifik |
-| Proses & kontribusi kelompok | 15% | `JURNAL.md`, commit history |
+| Komponen                              | Bobot | Kriteria                                                                       |
+| ------------------------------------- | ----- | ------------------------------------------------------------------------------ |
+| Kelengkapan temuan audit              | 30%   | Semua pelanggaran utama di 3 faktor (Codebase, Dependencies, Config) ditemukan |
+| Kualitas perbaikan (`fixed_app.py`) | 35%   | Config lewat env var, dependency terkunci versi, tidak ada path hardcoded      |
+| Kejelasan laporan audit               | 20%   | Pemetaan pelanggaran → perbaikan jelas dan spesifik                           |
+| Proses & kontribusi kelompok          | 15%   | `JURNAL.md`, commit history                                                  |
 
 ## Batasan Penggunaan AI (Level 2)
 
