@@ -34,6 +34,7 @@
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
+|---|---|---|---|---|
 | 20 November 2026 | ChatGPT | Apa perbedaan Sequential Consistency dan Eventual Consistency? | Sequential Consistency menjamin urutan operasi yang konsisten, sedangkan Eventual Consistency memungkinkan perbedaan data sementara hingga proses replikasi selesai. | Membandingkan karakteristik kedua model berdasarkan kebutuhan konsistensi saldo e-wallet FoodGo. |
 | 20 November 2026 | ChatGPT | Mengapa keterlambatan replikasi dapat menyebabkan perbedaan data antarserver? | Keterlambatan replikasi menyebabkan perubahan data pada satu server belum diterima oleh server lainnya sehingga pembacaan dapat menghasilkan data lama. | Menghubungkan konsep keterlambatan replikasi dengan perbedaan saldo antara server Jakarta dan Bandung. |
 | 20 November 2026 | ChatGPT | Bagaimana konsep Read-Your-Writes dalam sistem terdistribusi? | Read-Your-Writes menjamin pengguna dapat membaca hasil perubahan data yang sebelumnya dilakukan sendiri meskipun berpindah replika. | Memahami mekanisme pembacaan saldo setelah pelanggan melakukan top-up melalui server yang berbeda. |
